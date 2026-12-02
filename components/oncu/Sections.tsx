@@ -257,7 +257,7 @@ export function CtaFooter() {
       <footer className="border-t border-white/[0.08] bg-[#030712] pb-8 pt-14">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div>
-            <div className={`${display} text-lg font-semibold text-white`}>ÖNC Intelligence</div>
+            <img src="/onc-logo-yatay-koyu.svg" alt="ÖNC Intelligence" width={147} height={48} className="h-10 w-auto" />
             <p className="mt-3 max-w-xs text-sm text-slate-500">{L("Enerji ve kritik altyapı için uydu tabanlı, karar odaklı analitik.", "Satellite-based, decision-grade analytics for energy and critical infrastructure.")}</p>
           </div>
           {cols.map(([h, names, hrefs]) => (

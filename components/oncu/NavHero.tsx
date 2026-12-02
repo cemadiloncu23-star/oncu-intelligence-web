@@ -51,14 +51,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#030712]/70 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
         <a href="#" className="odak flex items-center gap-3" aria-label="ÖNC Intelligence">
-          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" strokeWidth="1.5" aria-hidden>
-            <path d="M13 2 24 8v10l-11 6L2 18V8z" />
-            <path d="M13 8v10M8 11l5 3 5-3" stroke="#3B82F6" />
-          </svg>
-          <span className="leading-none">
-            <span className={`${display} block text-[15px] font-semibold tracking-wide text-white`}>ÖNC Intelligence</span>
-            <span className={`${mono} block text-[10px] tracking-[0.2em] text-slate-400`}>KutGöz</span>
-          </span>
+          <img src="/onc-logo-yatay-koyu.svg" alt="ÖNC Intelligence" width={147} height={48} className="h-9 w-auto" />
         </a>
         <nav className="hidden items-center gap-7 lg:flex" aria-label={L("Ana gezinme", "Main navigation")}>
           {links.map(([t, h]) => (
