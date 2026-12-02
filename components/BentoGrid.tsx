@@ -55,7 +55,7 @@ const items = [
     className: "md:col-span-1",
   },
   {
-    title: "ÖNCÜ Zeka & denetim",
+    title: "ÖNC Zeka & denetim",
     description:
       "Kuruluş verinize bağlamda soru sorun; oturum ve rapor çıktılarını bağlayın. Denetim geçmişi ve versiyonlanmış çıktılar panelde saklanır.",
     headerClass:
@@ -119,7 +119,7 @@ export default function BentoGrid() {
             Kurumsal panelde dört ana modül
           </h2>
           <p className="mx-auto max-w-2xl text-pretty text-base leading-relaxed text-[#64748B] dark:text-muted-foreground md:text-lg">
-            KutGöz ile aynı ürün ailesinden verimlilik, üretim analizi, alarmlar ve ÖNCÜ Zeka katmanları — tek oturumda
+            KutGöz ile aynı ürün ailesinden verimlilik, üretim analizi, alarmlar ve ÖNC Zeka katmanları — tek oturumda
             bağlanır; bu sayfa yalnızca vitrin özeti içerir.
           </p>
 

@@ -20,10 +20,8 @@ export default function SiteFooter() {
       <div className="max-w-7xl mx-auto px-4 py-14">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10 text-center md:text-left">
           <div className="md:col-span-2">
-            <Link href="/" className="mb-4 inline-flex w-fit mx-auto md:mx-0" aria-label="ÖNCÜ Intelligence — ana sayfa">
-              <span className="font-[family-name:var(--font-inter)] text-[15px] font-extrabold uppercase tracking-[0.2em] text-white">
-                ÖNCÜ<span className="ml-1.5 font-light text-zinc-400">INTELLIGENCE</span>
-              </span>
+            <Link href="/" className="mb-4 inline-flex w-fit mx-auto md:mx-0" aria-label="ÖNC Intelligence — ana sayfa">
+              <img src="/onc-logo-yatay-koyu.svg" alt="ÖNC Intelligence" width={147} height={48} className="h-8 w-auto" />
             </Link>
             <p className="text-[11px] font-semibold text-zinc-500 tracking-[0.18em] uppercase mb-2">KutGöz ürün hattı</p>
             <p className="text-zinc-400 text-sm leading-relaxed max-w-md mx-auto md:mx-0">
@@ -82,7 +80,7 @@ export default function SiteFooter() {
           <p className="text-zinc-600 mx-auto max-w-xl text-xs">
             Verileriniz yalnızca analiz ve raporlama amacıyla işlenir; üçüncü taraflarla paylaşılmaz.
           </p>
-          <p className="pt-2 text-sm text-zinc-600">&copy; 2026 ÖNCÜ Intelligence. Tüm hakları saklıdır.</p>
+          <p className="pt-2 text-sm text-zinc-600">&copy; 2026 ÖNC Intelligence. Tüm hakları saklıdır.</p>
         </div>
       </div>
 

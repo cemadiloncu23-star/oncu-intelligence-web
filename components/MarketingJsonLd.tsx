@@ -8,7 +8,7 @@ export default function MarketingJsonLd() {
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "ÖNCÜ Intelligence",
+    name: "ÖNC Intelligence",
     url: siteUrl,
     logo: `${siteUrl}/oncu-intelligence-logo.png`,
     description:

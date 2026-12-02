@@ -38,7 +38,7 @@ export default function BrandLogo({
   return (
     <Image
       src={SRC}
-      alt="ÖNCÜ Intelligence"
+      alt="ÖNC Intelligence"
       width={s.width}
       height={s.height}
       priority={priority}

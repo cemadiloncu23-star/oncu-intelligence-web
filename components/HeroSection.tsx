@@ -179,7 +179,7 @@ export default function HeroSection() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.45 }}
         >
-          <span>© 2026 ÖNCÜ Intelligence</span>
+          <span>© 2026 ÖNC Intelligence</span>
           <span className="w-1 h-1 rounded-full bg-[#475569]" />
           <span>Sanayi · ESCO · Danışmanlık</span>
         </motion.div>
@@ -282,14 +282,14 @@ export default function HeroSection() {
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-medium">
                   <Sparkles className="w-4 h-4 text-[#15803d]" />
-                  ÖNCÜ Zeka
+                  ÖNC Zeka
                 </span>
               </div>
             </div>
           </div>
 
           <p className="text-center text-[11px] text-[#64748B]">
-            Güvenli bağlantı · Oturum şifrelenir · ÖNCÜ Intelligence altyapısı
+            Güvenli bağlantı · Oturum şifrelenir · ÖNC Intelligence altyapısı
           </p>
         </motion.div>
       </div>

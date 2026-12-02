@@ -12,7 +12,7 @@ const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://oncuintelligence.com";
 
 export const metadata: Metadata = {
 
-  title: "KutGöz | Satellite site monitoring and feasibility for solar plants — ÖNCÜ Intelligence",
+  title: "KutGöz | Satellite site monitoring and feasibility for solar plants — ÖNC Intelligence",
 
   description:
 
@@ -42,7 +42,7 @@ export default function EnglishOverviewPage() {
 
         title="KutGöz product overview"
 
-        subtitle="English summary of the ÖNCÜ Intelligence go-to-market site. For the full story and legal notices, browse the Turkish site or contact us."
+        subtitle="English summary of the ÖNC Intelligence go-to-market site. For the full story and legal notices, browse the Turkish site or contact us."
 
         backHref="/"
 

@@ -167,7 +167,7 @@ export function Vision() {
           <blockquote className={`${display} text-2xl font-medium leading-snug text-white sm:text-3xl`}>
             “{L("Sürdürülebilir enerji altyapısı, hassas mühendislik ve doğrulanabilir veriyle büyür.", "Sustainable energy infrastructure grows on precision engineering and verifiable data.")}”
           </blockquote>
-          <p className={`${mono} mt-5 text-[11px] tracking-[0.2em] text-slate-500`}>ÖNCÜ INTELLIGENCE</p>
+          <p className={`${mono} mt-5 text-[11px] tracking-[0.2em] text-slate-500`}>ÖNC INTELLIGENCE</p>
         </Reveal>
       </div>
       <div className="mx-auto mt-14 max-w-7xl px-5 sm:px-8">
@@ -257,7 +257,7 @@ export function CtaFooter() {
       <footer className="border-t border-white/[0.08] bg-[#030712] pb-8 pt-14">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div>
-            <div className={`${display} text-lg font-semibold text-white`}>ÖNCÜ Intelligence</div>
+            <div className={`${display} text-lg font-semibold text-white`}>ÖNC Intelligence</div>
             <p className="mt-3 max-w-xs text-sm text-slate-500">{L("Enerji ve kritik altyapı için uydu tabanlı, karar odaklı analitik.", "Satellite-based, decision-grade analytics for energy and critical infrastructure.")}</p>
           </div>
           {cols.map(([h, names, hrefs]) => (
@@ -272,7 +272,7 @@ export function CtaFooter() {
           ))}
         </div>
         <div className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/[0.08] px-5 pt-6 sm:px-8 md:flex-row">
-          <p className={`${mono} text-[11px] text-slate-500`}>Contains modified Copernicus Sentinel data (2026). © 2026 ÖNCÜ Intelligence. {L("Tüm hakları saklıdır.", "All rights reserved.")}</p>
+          <p className={`${mono} text-[11px] text-slate-500`}>Contains modified Copernicus Sentinel data (2026). © 2026 ÖNC Intelligence. {L("Tüm hakları saklıdır.", "All rights reserved.")}</p>
           <div className="flex gap-4 text-slate-500">
             <a href="https://www.linkedin.com" aria-label="LinkedIn" className="odak hover:text-white"><Linkedin className="h-4 w-4" strokeWidth={1.5} /></a>
             <a href="https://x.com/oncuintel" aria-label="X" className="odak hover:text-white"><Twitter className="h-4 w-4" strokeWidth={1.5} /></a>

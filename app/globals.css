@@ -43,7 +43,7 @@
 }
 
 .dark {
-  /* ÖNCÜ landing paleti (lacivert + mavi vurgu + mat kehribar CTA) — iç sayfalar ana sayfayla aynı kimliği paylaşır */
+  /* ÖNC landing paleti (lacivert + mavi vurgu + mat kehribar CTA) — iç sayfalar ana sayfayla aynı kimliği paylaşır */
   --background: #030712;
   --foreground: #f1f5f9;
   --card: #071124;

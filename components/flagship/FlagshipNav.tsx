@@ -47,10 +47,8 @@ export default function FlagshipNav() {
         <nav className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-5 sm:px-8">
           {/* Sol — logo + yatay menü (SpaceX dizilimi) */}
           <div className="flex items-center gap-10">
-            <a href="#tepe" aria-label="ÖNCÜ Intelligence — ana sayfa" className="shrink-0">
-              <span className="font-[family-name:var(--font-inter)] text-[15px] font-extrabold uppercase tracking-[0.2em] text-white">
-                ÖNCÜ<span className="ml-1.5 font-light text-zinc-400">INTELLIGENCE</span>
-              </span>
+            <a href="#tepe" aria-label="ÖNC Intelligence — ana sayfa" className="shrink-0">
+              <img src="/onc-logo-yatay-koyu.svg" alt="ÖNC Intelligence" width={147} height={48} className="h-8 w-auto" />
             </a>
 
             <div className="hidden items-center gap-8 lg:flex">
@@ -116,9 +114,7 @@ export default function FlagshipNav() {
         }`}
       >
         <div className="flex h-16 items-center justify-between px-6">
-          <span className="font-[family-name:var(--font-inter)] text-[13px] font-extrabold uppercase tracking-[0.18em] text-white">
-            ÖNCÜ<span className="ml-1.5 font-light text-zinc-400">INTELLIGENCE</span>
-          </span>
+          <img src="/onc-logo-yatay-koyu.svg" alt="ÖNC Intelligence" width={147} height={48} className="h-8 w-auto" />
           <button
             type="button"
             onClick={() => setOpen(false)}

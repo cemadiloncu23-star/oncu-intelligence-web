@@ -43,7 +43,7 @@ export default function ProcessFlow() {
             KutGöz — şirketimizin ilk uygulaması
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-zinc-500 sm:text-base">
-            <span className="font-semibold text-zinc-300">KutGöz</span>, ÖNCÜ Intelligence&apos;ın ilk ürünüdür: güneş
+            <span className="font-semibold text-zinc-300">KutGöz</span>, ÖNC Intelligence&apos;ın ilk ürünüdür: güneş
             enerjisi santralleri ve yatırım arazileri için uydu tabanlı izleme ve fizibilite. Aşağıdaki üç adım, uydu
             geçişinden saha raporuna uzanan iş akışını özetler.
           </p>

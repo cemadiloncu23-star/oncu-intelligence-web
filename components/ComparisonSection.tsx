@@ -33,7 +33,7 @@ const capabilities = [
   },
   {
     icon: Sparkles,
-    title: "ÖNCÜ Zeka",
+    title: "ÖNC Zeka",
     desc: "Kuruluş verinize bağlamda sohbet ve içgörü.",
   },
   {

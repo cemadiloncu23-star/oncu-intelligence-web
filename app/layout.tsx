@@ -17,8 +17,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://oncuintelligence.co
 
 export const metadata: Metadata = {
   title: {
-    default: 'KutGöz | GES için uydu tabanlı saha izleme ve fizibilite — ÖNCÜ Intelligence',
-    template: '%s | KutGöz — ÖNCÜ Intelligence',
+    default: 'KutGöz | GES için uydu tabanlı saha izleme ve fizibilite — ÖNC Intelligence',
+    template: '%s | KutGöz — ÖNC Intelligence',
   },
   description:
     'KutGöz, güneş enerjisi santrallerini ve yatırım arazilerini Sentinel-2 uydu verisiyle izler: tozlanma, bitki istilası ve su birikintisi uyarıları, yatırım öncesi saha ve ışınım raporu.',
@@ -30,10 +30,10 @@ export const metadata: Metadata = {
     'uydu görüntüsü',
     'Sentinel-2',
     'tozlanma',
-    'ÖNCÜ Intelligence',
+    'ÖNC Intelligence',
   ],
   authors: [{ name: 'Cem Adil Öncü' }],
-  creator: 'ÖNCÜ Intelligence',
+  creator: 'ÖNC Intelligence',
   category: 'Technology',
   referrer: 'strict-origin-when-cross-origin',
   robots: {
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'tr_TR',
     url: siteUrl,
-    siteName: 'KutGöz — ÖNCÜ Intelligence',
+    siteName: 'KutGöz — ÖNC Intelligence',
     title: 'KutGöz | GES için uydu tabanlı saha izleme ve fizibilite',
     description:
       'Güneş santrallerinizi ve yatırım arazilerinizi uydudan izleyin: saha sağlığı uyarıları ve yatırım öncesi saha raporu.',
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
         url: `${siteUrl}/oncu-intelligence-logo.png`,
         width: 1200,
         height: 630,
-        alt: 'ÖNCÜ Intelligence',
+        alt: 'ÖNC Intelligence',
         type: 'image/png',
       },
     ],
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'KutGöz | GES için uydu tabanlı saha izleme ve fizibilite',
     description:
-      'Güneş santrallerinizi ve yatırım arazilerinizi uydudan izleyin — ÖNCÜ Intelligence.',
+      'Güneş santrallerinizi ve yatırım arazilerinizi uydudan izleyin — ÖNC Intelligence.',
     creator: '@oncuintel',
   },
   icons: {

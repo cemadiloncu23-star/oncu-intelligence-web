@@ -89,11 +89,11 @@ export function KurumsalNav() {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8" aria-label={t("Ana menü", "Main menu")}>
-        <a href={pathname === "/" ? "#tepe" : "/"} className="odak flex items-center gap-2.5" aria-label={t("ÖNCÜ Intelligence — ana sayfa", "ÖNCÜ Intelligence — home")}>
+        <a href={pathname === "/" ? "#tepe" : "/"} className="odak flex items-center gap-2.5" aria-label={t("ÖNC Intelligence — ana sayfa", "ÖNC Intelligence — home")}>
           <span className="flex h-8 w-8 items-center justify-center rounded-[3px] bg-[#e9a23b] text-[15px] font-bold text-[#0a0f17]">K</span>
           <span className="leading-tight">
             <span className="block text-[15px] font-bold text-[#e6ecf3]">KutGöz</span>
-            <span className="block text-[10.5px] font-medium tracking-wide text-[#94a3b8]">ÖNCÜ Intelligence</span>
+            <span className="block text-[10.5px] font-medium tracking-wide text-[#94a3b8]">ÖNC Intelligence</span>
           </span>
         </a>
         <div className="hidden items-center gap-7 lg:flex">

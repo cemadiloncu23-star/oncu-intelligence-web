@@ -65,7 +65,7 @@ export default function TacticalChatAssistant({ onDemoClick }: { onDemoClick: ()
     }
     
     if (lowerInput.includes("iha") || lowerInput.includes("menzil") || lowerInput.includes("drone")) {
-      return "ÖNCÜ ÝHA sistemleri: Taktik ÝHA menzili 150km, operasyonel irtifa 7,500m. Dayanýklýlýk: 24+ saat. Otonom navigasyon ve sürü zekasý destekli. Gerçek zamanlý veri aktarýmý için þifreli link.";
+      return "ÖNC ÝHA sistemleri: Taktik ÝHA menzili 150km, operasyonel irtifa 7,500m. Dayanýklýlýk: 24+ saat. Otonom navigasyon ve sürü zekasý destekli. Gerçek zamanlý veri aktarýmý için þifreli link.";
     }
     
     if (lowerInput.includes("fiyat") || lowerInput.includes("ücret") || lowerInput.includes("maliyet")) {
@@ -73,7 +73,7 @@ export default function TacticalChatAssistant({ onDemoClick }: { onDemoClick: ()
     }
     
     if (lowerInput.includes("selam") || lowerInput.includes("merhaba") || lowerInput.includes("hey")) {
-      return "Merhaba! Ben ÖNCÜ_AI, taktik operasyonlar asistanýnýz. Size ÝHA sistemleri, uydu görüntüleme veya demo sürecimiz hakkýnda yardýmcý olabilirim. Ne hakkýnda bilgi almak istersiniz?";
+      return "Merhaba! Ben ÖNC_AI, taktik operasyonlar asistanýnýz. Size ÝHA sistemleri, uydu görüntüleme veya demo sürecimiz hakkýnda yardýmcý olabilirim. Ne hakkýnda bilgi almak istersiniz?";
     }
     
     return "Bu veri þu an [CLASSIFIED] olarak sýnýflandýrýlmýþ. Detaylý bilgi için lütfen demo talep formunu doldurun veya yetkili personelinizle iletiþime geçin. [DEMO_REDIRECT]";
@@ -170,7 +170,7 @@ export default function TacticalChatAssistant({ onDemoClick }: { onDemoClick: ()
       <motion.button
         type="button"
         onClick={() => setIsOpen(true)}
-        aria-label="ÖNCÜ AI asistanýný aç"
+        aria-label="ÖNC AI asistanýný aç"
         className={`fixed bottom-6 right-6 z-[90] w-14 h-14 bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center shadow-[0_0_30px_rgba(34,211,238,0.4)] ${isOpen ? "hidden" : ""}`}
         whileHover={{ scale: 1.1, boxShadow: "0 0 40px rgba(34, 211, 238, 0.6)" }}
         whileTap={{ scale: 0.95 }}
@@ -204,7 +204,7 @@ export default function TacticalChatAssistant({ onDemoClick }: { onDemoClick: ()
                   <Cpu className="w-4 h-4 text-cyan-400" />
                 </div>
                 <div>
-                  <h3 className="text-white font-semibold text-sm">ÖNCÜ_AI</h3>
+                  <h3 className="text-white font-semibold text-sm">ÖNC_AI</h3>
                   <p className="text-cyan-400 text-[10px] font-mono tracking-wider">TACTICAL OPS ASSISTANT v1.0</p>
                 </div>
               </div>

@@ -62,11 +62,9 @@ export default function Navbar({ onDemoClick }: { onDemoClick: () => void }) {
           <Link
             href="/"
             className={`flex shrink-0 items-center rounded-sm py-1 ${focusRing}`}
-            aria-label="ÖNCÜ Intelligence — ana sayfa"
+            aria-label="ÖNC Intelligence — ana sayfa"
           >
-            <span className="font-[family-name:var(--font-inter)] text-[15px] font-extrabold uppercase tracking-[0.2em] text-white">
-              ÖNCÜ<span className="ml-1.5 font-light text-zinc-400">INTELLIGENCE</span>
-            </span>
+            <img src="/onc-logo-yatay-koyu.svg" alt="ÖNC Intelligence" width={147} height={48} className="h-8 w-auto" />
           </Link>
 
           <div className="hidden min-w-0 flex-1 justify-center px-2 lg:flex">

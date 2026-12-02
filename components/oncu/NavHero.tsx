@@ -50,13 +50,13 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#030712]/70 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href="#" className="odak flex items-center gap-3" aria-label="ÖNCÜ Intelligence">
+        <a href="#" className="odak flex items-center gap-3" aria-label="ÖNC Intelligence">
           <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" strokeWidth="1.5" aria-hidden>
             <path d="M13 2 24 8v10l-11 6L2 18V8z" />
             <path d="M13 8v10M8 11l5 3 5-3" stroke="#3B82F6" />
           </svg>
           <span className="leading-none">
-            <span className={`${display} block text-[15px] font-semibold tracking-wide text-white`}>ÖNCÜ Intelligence</span>
+            <span className={`${display} block text-[15px] font-semibold tracking-wide text-white`}>ÖNC Intelligence</span>
             <span className={`${mono} block text-[10px] tracking-[0.2em] text-slate-400`}>KutGöz</span>
           </span>
         </a>
@@ -252,8 +252,8 @@ export function Hero() {
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease }} className="mt-6 max-w-xl text-base leading-relaxed text-slate-400">
             {L(
-              "ÖNCÜ Intelligence, çok bantlı uydu görüntülerini yapay zekayla birleştirerek yatırım öncesi saha fizibilitesi üretir. İşletmedeki santrallerde tozlanma, bitki istilası, su birikintisi ve termal anomalileri otomatik tespit eder.",
-              "ÖNCÜ Intelligence fuses multispectral satellite imagery with AI to produce pre-investment site feasibility. For operating plants it automatically detects soiling, vegetation encroachment, standing water and thermal anomalies."
+              "ÖNC Intelligence, çok bantlı uydu görüntülerini yapay zekayla birleştirerek yatırım öncesi saha fizibilitesi üretir. İşletmedeki santrallerde tozlanma, bitki istilası, su birikintisi ve termal anomalileri otomatik tespit eder.",
+              "ÖNC Intelligence fuses multispectral satellite imagery with AI to produce pre-investment site feasibility. For operating plants it automatically detects soiling, vegetation encroachment, standing water and thermal anomalies."
             )}
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3, ease }} className="mt-8 flex flex-wrap gap-3">
