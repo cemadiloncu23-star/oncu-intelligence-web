@@ -80,7 +80,7 @@ export const MARKETPLACE_LINKS: MarketplaceLink[] = [
     name: "Fiverr",
     href: "https://www.fiverr.com/cemadil/deliver-satellite-change-detection-maps-for-your-land-or-site",
   },
-  { name: "Freelancer.com", href: "" },
+  { name: "Freelancer.com", href: "https://www.freelancer.com/u/cemadiloncu" },
 ];
 
 export function getMarketplaceLinks(): MarketplaceLink[] {
