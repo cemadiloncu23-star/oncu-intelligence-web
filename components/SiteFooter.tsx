@@ -1,7 +1,7 @@
 import Link from "next/link";
 import PanelNavLink from "@/components/PanelNavLink";
 import NewsletterForm from "@/components/NewsletterForm";
-import { getStatusPageUrl } from "@/lib/site-config";
+import { getMarketplaceLinks, getStatusPageUrl } from "@/lib/site-config";
 
 const footerNav = [
   { label: "Platform", href: "/#yetenekler" },
@@ -71,6 +71,24 @@ export default function SiteFooter() {
             >
               iletisim@oncuintelligence.com
             </a>
+            {getMarketplaceLinks().length > 0 && (
+              <>
+                <p className="text-zinc-400 text-sm mt-4 mb-2">Hazır paket satın al:</p>
+                <div className="flex flex-col gap-2 text-sm">
+                  {getMarketplaceLinks().map((m) => (
+                    <a
+                      key={m.name}
+                      href={m.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-zinc-300 hover:text-white transition-colors"
+                    >
+                      {m.name}
+                    </a>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </div>
         <div className="space-y-2 border-t border-zinc-800 pt-6 text-center">

@@ -5,6 +5,7 @@ import { ArrowRight, Database, Layers, Share2, SunMedium, Wind, Droplets, Flame,
 import { useState, type FormEvent } from "react";
 import { useLang } from "./lang";
 import { IMG, Sat, Reveal, SpotCard, Eyebrow, mono, display } from "./ui";
+import { getMarketplaceLinks } from "@/lib/site-config";
 
 function Head({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
   return (
@@ -251,6 +252,18 @@ export function CtaFooter() {
               </form>
             )}
             {err && <p className="mt-3 text-sm text-red-300">{err}</p>}
+            {getMarketplaceLinks().length > 0 && (
+              <div className="mt-8">
+                <p className="text-sm text-slate-400">{L("Hazır rapor paketini hemen satın almak için:", "To buy a ready-made report package now:")}</p>
+                <div className="mt-3 flex flex-wrap justify-center gap-3">
+                  {getMarketplaceLinks().map((m) => (
+                    <a key={m.name} href={m.href} target="_blank" rel="noopener noreferrer" className="odak rounded-md border border-white/[0.14] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-white/40">
+                      {L(`${m.name} üzerinden satın al`, `Buy on ${m.name}`)}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </Reveal>
         </div>
       </section>

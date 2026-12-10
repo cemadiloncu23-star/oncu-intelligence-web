@@ -68,3 +68,21 @@ export function getTurnstileSiteKey(): string {
     ? process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY.trim()
     : "";
 }
+
+/**
+ * Hazır hizmet paketlerinin satıldığı pazar yeri sayfaları.
+ * `href` boşsa o bağlantı sitede gösterilmez.
+ */
+export type MarketplaceLink = { name: string; href: string };
+
+export const MARKETPLACE_LINKS: MarketplaceLink[] = [
+  {
+    name: "Fiverr",
+    href: "https://www.fiverr.com/cemadil/deliver-satellite-change-detection-maps-for-your-land-or-site",
+  },
+  { name: "Freelancer.com", href: "" },
+];
+
+export function getMarketplaceLinks(): MarketplaceLink[] {
+  return MARKETPLACE_LINKS.filter((l) => l.href.trim() !== "");
+}
