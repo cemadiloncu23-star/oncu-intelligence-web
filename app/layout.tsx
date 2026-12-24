@@ -1,124 +1,49 @@
-import React from "react"
-import type { Metadata, Viewport } from 'next'
-import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google'
-import { ToasterSonner } from '@/components/toaster-sonner'
-import CookieConsent from '@/components/CookieConsent'
-import ConsentAwareAnalytics from '@/components/ConsentAwareAnalytics'
-import AppThemeProvider from '@/components/AppThemeProvider'
-import './globals.css'
-
-const plusJakarta = Inter({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-plus-jakarta" });
-const robotoMono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-roboto-mono" });
-const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-inter" });
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-space-grotesk" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin", "latin-ext"], display: "swap", variable: "--font-jetbrains" });
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://oncuintelligence.com';
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import ConsentAwareAnalytics from "@/components/ConsentAwareAnalytics";
+import CookieConsent from "@/components/CookieConsent";
+import MarketingJsonLd from "@/components/MarketingJsonLd";
+import { METIN } from "@/lib/site/metin";
+import { SITE_URL } from "@/lib/site-config";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: {
-    default: 'KutGöz | GES için uydu tabanlı saha izleme ve fizibilite — ÖNC Intelligence',
-    template: '%s | KutGöz — ÖNC Intelligence',
-  },
-  description:
-    'KutGöz, güneş enerjisi santrallerini ve yatırım arazilerini Sentinel-2 uydu verisiyle izler: tozlanma, bitki istilası ve su birikintisi uyarıları, yatırım öncesi saha ve ışınım raporu.',
-  keywords: [
-    'KutGöz',
-    'GES izleme',
-    'güneş enerjisi santrali',
-    'GES fizibilite',
-    'uydu görüntüsü',
-    'Sentinel-2',
-    'tozlanma',
-    'ÖNC Intelligence',
-  ],
-  authors: [{ name: 'Cem Adil Öncü' }],
-  creator: 'ÖNC Intelligence',
-  category: 'Technology',
-  referrer: 'strict-origin-when-cross-origin',
-  robots: {
-    index: true,
-    follow: true,
-    'max-image-preview': 'large',
-    'max-snippet': -1,
-    'max-video-preview': -1,
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: METIN.tr.baslik, template: "%s | ÖNC Intelligence" },
+  description: METIN.tr.tanim,
+  authors: [{ name: "Cem Adil Öncü" }],
+  creator: "ÖNC Intelligence",
+  referrer: "strict-origin-when-cross-origin",
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   openGraph: {
-    type: 'website',
-    locale: 'tr_TR',
-    url: siteUrl,
-    siteName: 'KutGöz — ÖNC Intelligence',
-    title: 'KutGöz | GES için uydu tabanlı saha izleme ve fizibilite',
-    description:
-      'Güneş santrallerinizi ve yatırım arazilerinizi uydudan izleyin: saha sağlığı uyarıları ve yatırım öncesi saha raporu.',
-    images: [
-      {
-        url: `${siteUrl}/oncu-intelligence-logo.png`,
-        width: 1200,
-        height: 630,
-        alt: 'ÖNC Intelligence',
-        type: 'image/png',
-      },
-    ],
+    type: "website",
+    locale: "tr_TR",
+    siteName: "ÖNC Intelligence",
+    title: METIN.tr.baslik,
+    description: METIN.tr.tanim,
+    images: [{ url: "/uydu/paylasim.jpg", width: 1200, height: 630, alt: METIN.tr.serit.resim }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'KutGöz | GES için uydu tabanlı saha izleme ve fizibilite',
-    description:
-      'Güneş santrallerinizi ve yatırım arazilerinizi uydudan izleyin — ÖNC Intelligence.',
-    creator: '@oncuintel',
-  },
-  icons: {
-    icon: '/onc-logo.png',
-    shortcut: '/onc-logo.png',
-    apple: '/onc-logo.png',
-  },
-  manifest: '/site.webmanifest',
-  other: {
-    'google-site-verification': process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
-  },
-}
+  twitter: { card: "summary_large_image" },
+  icons: { icon: "/onc-logo.png", shortcut: "/onc-logo.png", apple: "/onc-logo.png" },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } } : {}),
+};
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#15803d' },
-    { media: '(prefers-color-scheme: dark)', color: '#0f172a' },
-  ],
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 5,
-  userScalable: true,
-  colorScheme: 'dark light',
-}
+export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1, colorScheme: "light" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="tr" className="dark" suppressHydrationWarning>
+    <html lang="tr">
       <head>
-        <meta charSet="utf-8" />
-        <meta httpEquiv="x-ua-compatible" content="ie=edge" />
-        <link rel="canonical" href={siteUrl} />
-        <link rel="alternate" hrefLang="tr" href={siteUrl} />
-        <link rel="alternate" hrefLang="en" href={`${siteUrl}/en`} />
+        <link rel="preload" href="/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/barlow-latin-ext-600-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
-      <body className={`${plusJakarta.variable} ${robotoMono.variable} ${inter.variable} ${spaceGrotesk.variable} ${jetbrains.variable} font-sans antialiased`}>
-        <AppThemeProvider>
-        <a
-          href="#main"
-          className="fixed left-[-9999px] top-4 z-[300] whitespace-nowrap rounded-md bg-[#15803d] px-4 py-2 text-sm font-semibold text-white shadow-lg outline-none ring-offset-2 ring-offset-[#f8fafc] focus-visible:left-4 focus-visible:ring-2 focus-visible:ring-[#15803d] dark:ring-offset-background"
-        >
-          İçeriğe atla
-        </a>
+      <body>
+        <MarketingJsonLd />
         {children}
-        <ToasterSonner />
         <CookieConsent />
         <ConsentAwareAnalytics />
-        </AppThemeProvider>
       </body>
     </html>
-  )
+  );
 }

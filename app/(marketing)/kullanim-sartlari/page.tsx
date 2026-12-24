@@ -1,10 +1,19 @@
-import InnerPageHeader from "@/components/InnerPageHeader";
+import type { Metadata } from "next";
+import Sayfa from "@/components/site/Sayfa";
+import { EPOSTA } from "@/lib/site/metin";
 
-export default function TermsPage() {
+export const metadata: Metadata = { title: "Kullanım şartları", alternates: { canonical: "/kullanim-sartlari" }, robots: { index: false, follow: true } };
+
+export default function Page() {
   return (
-    <>
-      <InnerPageHeader title="Kullanım şartları" subtitle="Metin yakında yayınlanacaktır." />
-      <div className="mx-auto max-w-3xl px-4 py-12 pb-24 text-sm leading-relaxed text-[#64748B] dark:text-muted-foreground" />
-    </>
+    <Sayfa>
+      <div className="kap ic-bas ic-tek">
+        <h1>Kullanım şartları</h1>
+        <p>
+          Bu metin henüz yayımlanmadı. Kullanım şartları hakkındaki sorularınızı{" "}
+          <a href={`mailto:${EPOSTA}`}>{EPOSTA}</a> adresine yazabilirsiniz.
+        </p>
+      </div>
+    </Sayfa>
   );
 }

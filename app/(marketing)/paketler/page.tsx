@@ -1,28 +1,36 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import InnerPageHeader from "@/components/InnerPageHeader";
+import Sayfa from "@/components/site/Sayfa";
 
-export default function PricingTiersPage() {
+export const metadata: Metadata = {
+  title: "Paketler ve kapsam",
+  description: "KutGöz teklifini belirleyen beş şey: saha, izlenecek konular, geçmiş, kullanıcılar ve ek veriler.",
+  alternates: { canonical: "/paketler" },
+};
+
+const KAPSAM: [string, string][] = [
+  ["Saha sayısı ve büyüklüğü", "Kaç saha izlenecek, toplam kaç hektar? Sınırı KML olarak gönderebilir ya da panelde çizebilirsiniz."],
+  ["İzlenecek konular", "Ot, biçim, su birikmesi, kar, yapım ilerlemesi, yakındaki yangın. Hepsini ya da yalnız gerekenleri açabilirsiniz."],
+  ["Geçmişe bakış", "İzleme başlarken sahanızın geçmiş görüntüleri de arşive alınır; karşılaştırma bu geçmişe göre yapılır."],
+  ["Kullanıcılar", "Yönetici, işletme şefi, saha mühendisi, saha operatörü ve izleyici rolleri vardır. Kaç kişinin hangi rolle gireceğini siz belirlersiniz."],
+  ["Ek veriler", "Üretim verisi yükleyerek string, invertör ve tracker arıza adaylarını; drone termal görüntüsü yükleyerek sıcak bölge adaylarını görebilirsiniz."],
+];
+
+export default function PaketlerSayfasi() {
   return (
-    <main id="main" className="min-h-screen bg-slate-100 pb-24 dark:bg-background">
-      <InnerPageHeader
-        title="Paketler ve kapsam"
-        subtitle="Fiyat tabloları ve sabit SLA beyanları yazılı teklifle paylaşılır; vitrin bir taahhüt oluşturmaz."
-      />
-
-      <div className="mx-auto max-w-3xl px-4 py-12">
-        <div className="rounded-3xl border border-[#E2E8F0] bg-white p-8 shadow-sm dark:border-border dark:bg-card md:p-10">
-          <p className="mb-6 leading-relaxed text-[#64748B] dark:text-muted-foreground">
-            KutGöz kurumsal çözümü için kota, lokasyon sayısı, raporlamanın derinliği ve destek düzeyi proje görüşmesinde netleştirilir. Bu sayfa yalnızca süreç
-            için yönlendirme sağlar.
-          </p>
-          <Link
-            href="/iletisim"
-            className="inline-flex rounded-sm bg-zinc-100 px-8 py-3.5 text-sm font-semibold uppercase tracking-wide text-zinc-900 transition-colors hover:bg-white"
-          >
-            Teklif / bilgi için yazın
-          </Link>
-        </div>
+    <Sayfa>
+      <div className="kap ic-bas">
+        <h1>Paketler ve kapsam</h1>
+        <p>Fiyat, sahanıza göre hazırlanan yazılı teklifle paylaşılır. Teklifi şu beş şey belirler.</p>
       </div>
-    </main>
+      <div className="kap ic-son">
+        <dl className="sartname">
+          {KAPSAM.map(([a, b]) => (
+            <div key={a}><dt>{a}</dt><dd>{b}</dd></div>
+          ))}
+        </dl>
+        <div className="ic-dugme"><Link className="dugme" href="/iletisim">Teklif isteyin</Link></div>
+      </div>
+    </Sayfa>
   );
 }

@@ -1,10 +1,19 @@
-import InnerPageHeader from "@/components/InnerPageHeader";
+import type { Metadata } from "next";
+import Sayfa from "@/components/site/Sayfa";
+import { EPOSTA } from "@/lib/site/metin";
 
-export default function PrivacyPage() {
+export const metadata: Metadata = { title: "Gizlilik", alternates: { canonical: "/gizlilik" }, robots: { index: false, follow: true } };
+
+export default function Page() {
   return (
-    <>
-      <InnerPageHeader title="Gizlilik politikası" subtitle="Metin yakında yayınlanacaktır." />
-      <div className="mx-auto max-w-3xl px-4 py-12 pb-24 text-sm leading-relaxed text-[#64748B] dark:text-muted-foreground" />
-    </>
+    <Sayfa>
+      <div className="kap ic-bas ic-tek">
+        <h1>Gizlilik</h1>
+        <p>
+          Bu metin henüz yayımlanmadı. Gizlilik hakkındaki sorularınızı{" "}
+          <a href={`mailto:${EPOSTA}`}>{EPOSTA}</a> adresine yazabilirsiniz.
+        </p>
+      </div>
+    </Sayfa>
   );
 }

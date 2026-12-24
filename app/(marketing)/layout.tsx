@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import MarketingShell from "@/components/MarketingShell";
 
+/** Sayfalar ortak iskeleti (üst şerit, alt bölüm) components/site/Sayfa.tsx ile kendileri kurar. */
 export default function MarketingLayout({ children }: { children: ReactNode }) {
-  return <MarketingShell>{children}</MarketingShell>;
+  return children;
 }

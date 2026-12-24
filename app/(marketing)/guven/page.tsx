@@ -1,39 +1,35 @@
-import InnerPageHeader from "@/components/InnerPageHeader";
+import type { Metadata } from "next";
+import Sayfa from "@/components/site/Sayfa";
+import { EPOSTA } from "@/lib/site/metin";
 
-const topics = [
-  {
-    title: "Barındırma ve ağ izolasyonu",
-    body: "Üretim ortamları için ayrı tenant ve VPC / private endpoint modeli kurulum sırasında dokümante edilir; demo vitrin ise paylaşımlı barındırma kullanır.",
-  },
-  {
-    title: "Şifreleme ve iletim",
-    body: "TLS zorunludur; depolanan hassas çıktılar müşteri sözleşmesine göre KMS veya anahtar hibrit yapısı ile yönetilebilir.",
-  },
-  {
-    title: "Erişim kayıtları",
-    body: "Oturum günlükleri tutulması ve SIEM ile paylaşımı isteğe bağlı olarak sözleşmeye dahil edilir.",
-  },
-  {
-    title: "Veri yaşam döngüsü",
-    body: "Saklama süreleri KVKK aydınlatma metni ile tutarlı olacak şekilde müşteri ve iş birimi işleme envanteri ile kapatılır.",
-  },
+export const metadata: Metadata = {
+  title: "Veri ve güvenlik",
+  description: "KutGöz hangi veriyi kullanır, kim neyi görür, parolalar ve bağlantı nasıl korunur.",
+  alternates: { canonical: "/guven" },
+};
+
+const KONULAR: [string, string][] = [
+  ["Sahaya kurulum yok", "KutGöz sahanıza cihaz kurmaz ve SCADA sisteminize bağlanmaz. Uydu görüntüsü kamuya açık kaynaklardan gelir. Üretim verisi ve drone görüntüsü yalnız siz yüklerseniz işlenir."],
+  ["Kim neyi görür", "Her firma yalnız kendi sahalarını görür. Ekip üyeleri yönetici, işletme şefi, saha mühendisi, saha operatörü ya da izleyici rolüyle girer; yapabildikleri role göre değişir."],
+  ["Parola", "Parolalar düz metin olarak tutulmaz; bcrypt özeti saklanır. Parola sıfırlama bağlantısı süreli ve tek kullanımlıktır."],
+  ["Bağlantı", "Site, panel ve sunucu arasındaki trafik HTTPS ile şifrelenir."],
+  ["Kayıtların izi", "Her bulgunun görüntü tarihi, alanı ve kaynağı yazılıdır. Bir bulgu için verdiğiniz karar ve bağladığınız görev, sonraki ölçümlerde değişmez."],
 ];
 
-export default function TechnicalTrustPage() {
+export default function GuvenSayfasi() {
   return (
-    <main id="main" className="min-h-screen bg-slate-100 pb-24 dark:bg-background">
-      <InnerPageHeader
-        title="Teknik güven — özeti"
-        subtitle="Bu metin satış sırasında teknik alımlar için bilgilendirme amaçlıdır ve hukuki tavsiye değildir. Somut gereksinimler DD sürecinde netleştirilir."
-      />
-      <div className="mx-auto max-w-3xl space-y-6 px-4 py-10">
-        {topics.map((t) => (
-          <article key={t.title} className="rounded-2xl border border-[#E2E8F0] bg-white p-6 dark:border-border dark:bg-card">
-            <h2 className="text-lg font-bold text-[#0F172A] dark:text-foreground">{t.title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#64748B] dark:text-muted-foreground">{t.body}</p>
-          </article>
-        ))}
+    <Sayfa>
+      <div className="kap ic-bas">
+        <h1>Veri ve güvenlik</h1>
+        <p>KutGöz hangi veriyi kullanır, kim neyi görür. Barındırma, saklama süresi ve sözleşme sorularınız için <a href={`mailto:${EPOSTA}`}>{EPOSTA}</a> adresine yazın.</p>
       </div>
-    </main>
+      <div className="kap ic-son">
+        <dl className="sartname">
+          {KONULAR.map(([a, b]) => (
+            <div key={a}><dt>{a}</dt><dd>{b}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </Sayfa>
   );
 }

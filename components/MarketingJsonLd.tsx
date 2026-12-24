@@ -1,21 +1,15 @@
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://oncuintelligence.com";
+import { METIN } from "@/lib/site/metin";
+import { SITE_URL } from "@/lib/site-config";
 
-/**
- * Yapılandırılmış veri. Not: Ana sayfada görünür bir SSS bölümü olmadığı için
- * FAQPage şeması kaldırıldı (Google, sayfada görünmeyen SSS işaretlemesini kabul etmez).
- */
+/** Yapılandırılmış veri: yalnız sayfada da görünen bilgiler. */
 export default function MarketingJsonLd() {
-  const organization = {
+  const kurum = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "ÖNC Intelligence",
-    url: siteUrl,
-    logo: `${siteUrl}/oncu-intelligence-logo.png`,
-    description:
-      "KutGöz: güneş enerjisi santralleri ve yatırım arazileri için uydu tabanlı saha izleme ve fizibilite.",
+    url: SITE_URL,
+    logo: `${SITE_URL}/oncu-intelligence-logo.png`,
+    description: METIN.tr.alt.kim,
   };
-
-  return (
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
-  );
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kurum) }} />;
 }

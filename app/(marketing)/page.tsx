@@ -1,11 +1,8 @@
-import OncuLanding from "@/components/oncu/OncuLanding";
-import MarketingJsonLd from "@/components/MarketingJsonLd";
+import type { Metadata } from "next";
+import AnaSayfa from "@/components/site/AnaSayfa";
 
-export default function HomePage() {
-  return (
-    <>
-      <MarketingJsonLd />
-      <OncuLanding />
-    </>
-  );
+export const metadata: Metadata = { alternates: { canonical: "/", languages: { tr: "/", en: "/en" } } };
+
+export default function Page() {
+  return <AnaSayfa dil="tr" />;
 }

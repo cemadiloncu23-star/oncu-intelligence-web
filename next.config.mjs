@@ -8,18 +8,16 @@ const nextConfig = {
   turbopack: {
     root: __dirname,
   },
-  typescript: {
-    ignoreBuildErrors: true,
+  // Yayında içeriği olmayan eski sayfalar
+  async redirects() {
+    return ['/blog/:yol*', '/vaka/:yol*', '/kaynaklar'].map((source) => ({ source, destination: '/', permanent: false }))
   },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
-    ],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+  async headers() {
+    const uzun = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
+    return [
+      { source: '/fonts/:dosya*', headers: uzun },
+      { source: '/uydu/:dosya*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }] },
+    ]
   },
   compress: true,
   poweredByHeader: false,

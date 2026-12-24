@@ -4,6 +4,8 @@
  * NEXT_PUBLIC_PANEL_URL tanımlayın (ör. geliştirme: http://localhost:5173).
  */
 
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://oncuintelligence.com";
+
 export type PanelLinkConfig = {
   href: string;
   openInNewTab: boolean;

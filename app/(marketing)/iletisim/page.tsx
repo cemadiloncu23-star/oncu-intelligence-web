@@ -1,19 +1,27 @@
-import InnerPageHeader from "@/components/InnerPageHeader";
-import ContactForm from "@/components/ContactForm";
-import { getTurnstileSiteKey } from "@/lib/site-config";
+import type { Metadata } from "next";
+import { Basla } from "@/components/site/Bolumler";
+import Sayfa from "@/components/site/Sayfa";
+import { EPOSTA } from "@/lib/site/metin";
+import { getMeetingUrl } from "@/lib/site-config";
 
-export default function ContactPage() {
-  const turnstileSiteKey = getTurnstileSiteKey();
+export const metadata: Metadata = {
+  title: "İletişim",
+  description: "Sahanızın konumunu gönderin; geçmiş uydu görüntülerini ölçüp sonucu sizinle paylaşalım.",
+  alternates: { canonical: "/iletisim" },
+};
 
+export default function IletisimSayfasi() {
+  const gorusme = getMeetingUrl();
   return (
-    <>
-      <InnerPageHeader
-        title="İletişim"
-        subtitle="Demo, pilot veya teknik sorularınız için formu doldurun. İsterseniz doğrudan e-posta da kullanabilirsiniz."
-      />
-      <div className="max-w-3xl mx-auto px-4 py-12 pb-24">
-        <ContactForm turnstileSiteKey={turnstileSiteKey || undefined} />
+    <Sayfa>
+      <div className="kap ic-bas ic-dar">
+        <h1>İletişim</h1>
+        <p>
+          Formu doldurun ya da doğrudan <a href={`mailto:${EPOSTA}`}>{EPOSTA}</a> adresine yazın.
+          {gorusme ? <> Görüşme saati seçmek isterseniz <a href={gorusme} target="_blank" rel="noopener noreferrer">takvimi açın</a>.</> : null}
+        </p>
       </div>
-    </>
+      <Basla dil="tr" />
+    </Sayfa>
   );
 }

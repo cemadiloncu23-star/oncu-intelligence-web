@@ -1,79 +1,49 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
-const STORAGE_KEY = "kutgoz_cookie_consent";
+const ANAHTAR = "kutgoz_cookie_consent";
+type Deger = "all" | "essential";
 
-export type ConsentValue = "all" | "essential";
-
-export function dispatchConsentChange(value: ConsentValue) {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent("kutgoz-consent", { detail: value }));
-}
+const METIN = {
+  tr: { ad: "Ziyaret ölçümü", p: "İzin verirseniz ziyaret sayısını ölçeriz. Site izinsiz de aynı çalışır.", bag: "Gizlilik", evet: "İzin ver", hayir: "İzin verme" },
+  en: { ad: "Visit statistics", p: "With your permission we count visits. The site works the same without it.", bag: "Privacy (Turkish)", evet: "Allow", hayir: "Don't allow" },
+};
 
 export default function CookieConsent() {
-  const [visible, setVisible] = useState(false);
+  const [gorunur, setGorunur] = useState(false);
+  const m = METIN[usePathname()?.startsWith("/en") ? "en" : "tr"];
 
   useEffect(() => {
     try {
-      const v = localStorage.getItem(STORAGE_KEY);
-      if (!v) setVisible(true);
+      setGorunur(!localStorage.getItem(ANAHTAR));
     } catch {
-      setVisible(true);
+      setGorunur(true);
     }
   }, []);
 
-  const save = useCallback((value: ConsentValue) => {
+  const kaydet = (d: Deger) => {
     try {
-      localStorage.setItem(STORAGE_KEY, value);
+      localStorage.setItem(ANAHTAR, d);
     } catch {
-      /* ignore */
+      /* depolama kapalıysa seçim yalnız bu ziyaret için geçerlidir */
     }
-    dispatchConsentChange(value);
-    setVisible(false);
-  }, []);
+    window.dispatchEvent(new CustomEvent("kutgoz-consent", { detail: d }));
+    setGorunur(false);
+  };
 
-  if (!visible) return null;
-
+  if (!gorunur) return null;
   return (
-    <div
-      role="dialog"
-      aria-label="Çerez tercihleri"
-      className="fixed bottom-0 left-0 right-0 z-[250] p-4 md:p-6 pointer-events-none"
-    >
-      <div className="pointer-events-auto max-w-3xl mx-auto rounded-sm border border-zinc-800 bg-[#071124]/95 backdrop-blur-md shadow-[0_-8px_40px_rgba(0,0,0,0.5)] p-5 md:p-6 flex flex-col md:flex-row md:items-center gap-4">
-        <div className="flex-1 text-sm text-zinc-400 leading-relaxed">
-          <p className="font-semibold text-zinc-100 mb-1">Çerezler ve ölçüm</p>
-          <p>
-            Siteyi iyileştirmek için çerezler ve isteğe bağlı analitik kullanıyoruz. Ayrıntılar için{" "}
-            <Link href="/gizlilik" className="text-zinc-200 font-semibold underline underline-offset-2 hover:text-white">
-              gizlilik politikası
-            </Link>{" "}
-            ve{" "}
-            <Link href="/kvkk" className="text-zinc-200 font-semibold underline underline-offset-2 hover:text-white">
-              KVKK metni
-            </Link>
-            .
-          </p>
-        </div>
-        <div className="flex flex-col sm:flex-row gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => save("essential")}
-            className="px-4 py-2.5 rounded-sm border border-zinc-700 bg-transparent text-zinc-300 text-sm font-semibold uppercase tracking-wide hover:border-zinc-500 hover:text-zinc-100 transition-colors"
-          >
-            Yalnızca gerekli
-          </button>
-          <button
-            type="button"
-            onClick={() => save("all")}
-            className="px-4 py-2.5 rounded-sm bg-zinc-100 text-zinc-900 text-sm font-semibold uppercase tracking-wide hover:bg-white transition-colors"
-          >
-            Tümünü kabul et
-          </button>
+    <section className="cerez" aria-label={m.ad}>
+      <div className="kap cerez-ic">
+        <p>{m.p} <Link href="/gizlilik">{m.bag}</Link></p>
+        <div>
+          <button type="button" className="dugme dugme-cizgi dugme-kucuk" onClick={() => kaydet("essential")}>{m.hayir}</button>
+          <button type="button" className="dugme dugme-cizgi dugme-kucuk" onClick={() => kaydet("all")}>{m.evet}</button>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
