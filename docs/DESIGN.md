@@ -6,6 +6,7 @@ Havacılık belgesi gibi okunur: düz zemin, ince çizgi, ölçü ve birim, aç�
 ## Görsel
 - Bütün görseller sistemin indirdiği gerçek uydu görüntüleridir. Çizim, stok fotoğraf, üretilmiş görsel kullanılmaz.
 - Başka firmaların santralleri yalnız yurt dışından, adı verilmeden ve "müşterimiz değildir" notuyla gösterilir.
+- Panel görüntüsü (`public/panel`) panelin gerçek ekranıdır, örnek rapor (`public/ornek`) sistemin ürettiği PDF'nin kendisidir. İkisi de ana sayfadaki örnek sahanın arşivinden, 25 Aralık 2026'da alındı; panel ya da rapor değişirse yeniden alınır, elle düzeltilmez.
 - Görüntü üstüne yalnız konumu gerçek olan şeyler çizilir: saha sınırı (beyaz), bulgu (#FFD0A0), enlem–boylam ağı, yer adı.
 - Ton: `ton_serit.py` (yansıtım, üstel omuz, gama; doygunluk 0,80). Yapay keskinleştirme ve yapay çözünürlük artırma yok.
 

@@ -4,6 +4,8 @@
  *  - iller: 1 Aralık 2025 – 30 Kasım 2026, il merkezi çevresinde 5 km, sınıf haritası (SCL)
  *  - örnek saha: KutGöz nöbetinin kendi çıktısı (lib/uydu/yil.json)
  *  - eşikler ve gecikme: backend docs/uydu-nobeti.md
+ *  - örnek rapor ve panel görüntüsü: aynı örnek sahanın arşivinden, 25 Aralık 2026 (public/ornek, public/panel)
+ *  - fizibilite karnesinin ağırlıkları ve bölümleri: backend src/ges_fizibilite.py, src/analiz_raporu.py
  */
 export type Dil = "tr" | "en";
 
@@ -182,12 +184,14 @@ const tr = {
   panel: {
     h: "Aynı bilgi, panelinizde",
     p: "Görüntü, bulgu, tarih ve alan tek ekranda durur. Yeni görüntü geldiğinde sizin bir düğmeye basmanız gerekmez.",
-    alt: "KutGöz panelinde örnek santralin uydu görüntüsü, bulguları ve tarih şeridi",
+    alt: "KutGöz paneli: örnek santralin 19 Aralık 2026 uydu görüntüsü, açık ve geçmiş bulguları, on üç aylık geçiş şeridi",
+    not: "Panelin gerçek ekranı, yukarıdaki örnek sahayla.",
     ozellik: [
       ["Göreve dönüşür", "Bulgudan sahadaki kişiye görev açılır; fotoğraf ve sonuç aynı kaydın altında toplanır."],
       ["Üretim verisiyle okunur", "Yüklenen üretim verisinden string, invertör ve tracker arıza adayları çıkarılır."],
-      ["Rapor olarak çıkar", "Saha özeti ve bulgular PDF olarak indirilir, firma logonuzla paylaşılır."],
+      ["Rapor olarak çıkar", "Saha raporu ve günlük durum tek tıkla PDF olarak iner; toplantıya olduğu gibi götürülür."],
     ] as Ikili[],
+    bag: "Örnek raporu açın",
   },
   arazi: {
     h: "Arazi almadan önce",
@@ -430,12 +434,14 @@ const en: Metin = {
   panel: {
     h: "The same information, in your panel",
     p: "Image, finding, date and area sit on one screen. When a new image arrives you don't have to press anything.",
-    alt: "The example plant in the KutGöz panel with its satellite image, findings and timeline",
+    alt: "The KutGöz panel: satellite image of the example plant from 19 December 2026, open and past findings, and thirteen months of passes",
+    not: "The actual panel with the example site above. The interface is in Turkish.",
     ozellik: [
       ["Becomes a task", "Open a task from a finding for the person on site; photos and the result stay under the same record."],
       ["Reads production data", "Candidate string, inverter and tracker faults are drawn from the production data you upload."],
-      ["Comes out as a report", "Download the site summary and findings as a PDF and share it with your company logo."],
+      ["Comes out as a report", "The site report and the daily status download as PDF in one click, ready to take to a meeting."],
     ],
+    bag: "Open the sample report (Turkish)",
   },
   arazi: {
     h: "Before you buy land",

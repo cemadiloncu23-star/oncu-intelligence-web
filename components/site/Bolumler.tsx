@@ -50,6 +50,38 @@ export function Bulgular({ dil }: { dil: Dil }) {
   );
 }
 
+export function Panel({ dil }: { dil: Dil }) {
+  const m = METIN[dil].panel;
+  return (
+    <section className="bolum panel-bolum" id="panel" aria-labelledby="panel-basligi">
+      <div className="kap">
+        <div className="bolum-bas">
+          <h2 id="panel-basligi">{m.h}</h2>
+          <p>{m.p}</p>
+        </div>
+        <figure className="panel-resim">
+          <picture>
+            <source media="(max-width: 719px)" type="image/avif" srcSet="/panel/panel-dar-780.avif 780w, /panel/panel-dar-1170.avif 1170w" sizes="calc(100vw - 40px)" width={1170} height={1936} />
+            <source media="(max-width: 719px)" type="image/webp" srcSet="/panel/panel-dar-1170.webp" width={1170} height={1936} />
+            <source type="image/avif" srcSet="/panel/panel-1360.avif 1360w, /panel/panel-2496.avif 2496w" sizes="(min-width: 1380px) 1248px, 90vw" />
+            <img src="/panel/panel-2496.webp" alt={m.alt} width={2496} height={1560} loading="lazy" decoding="async" />
+          </picture>
+          <figcaption>{m.not}</figcaption>
+        </figure>
+        <div className="panel-alt">
+          {m.ozellik.map(([a, b], i) => (
+            <div key={a}>
+              <h3>{a}</h3>
+              <p>{b}</p>
+              {i === 2 ? <Link className="metin-bag" href="/ornek-rapor">{m.bag}</Link> : null}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Arazi({ dil }: { dil: Dil }) {
   const m = METIN[dil].arazi;
   return (
@@ -58,7 +90,7 @@ export function Arazi({ dil }: { dil: Dil }) {
         <div className="bolum-bas">
           <h2 id="arazi-basligi">{m.h}</h2>
           <p>{m.p}</p>
-          <Link className="metin-bag" href="/ornek-rapor">{m.bag}</Link>
+          <Link className="metin-bag" href="/ornek-rapor#fizibilite">{m.bag}</Link>
         </div>
         <table className="tablo">
           <thead>
